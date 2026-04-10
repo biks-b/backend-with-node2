@@ -1,0 +1,29 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User { 
+  id    Int     @id @default(autoincrement()) 
+  email String  @unique
+  name  String?
+  password String
+  products Product[]
+} 
+
+model Product { 
+  id          Int     @id @default(autoincrement()) 
+  title       String
+  content     String?
+  customer    User    @relation(fields: [customerId], references: [id]) 
+  customerId  Int
+} 
